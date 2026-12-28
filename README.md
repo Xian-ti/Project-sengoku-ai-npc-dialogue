@@ -24,6 +24,26 @@ This log summarizes baseline persona tests and prompt iteration results from `Pr
 | **Faction Phrasing** | More direct questioning about motives and danger. | Uses period-attuned indirectness (e.g., referencing "尾張那位" / Owari forces) as a hook. |
 | **Remaining Polish** | N/A (superseded) | Minor late-turn neatness in closing cue; logged as a *Future Iteration Note*. |
 
+## NPC Dialogue Evaluation: Tenwakamaru / Omiya Saburo (Gemini API)
+Summary of single-turn baseline (`v1`), multi-turn interaction (`v2`), and adversarial pressure testing (`Turn 4`) in `Project-sengoku-ai-npc-dialogue` (`gemini-4-hydrogen`, `temperature=0.75`, `max_output_tokens=4096`).
+
+### 1. Iteration Comparison: `v1` vs. `v2` vs. `Turn 4`
+| Stage | Format | Strengths | Issues / Trade-offs |
+| :--- | :--- | :--- | :--- |
+| **`v1` (Baseline)** | Single-turn `generate_content` | Captures basic merchant tone and Nanban trade rationale. | Context echoed verbatim; monologue dump; used `"Paz"` instead of natural greeting; lacked player-NPC back-and-forth. |
+| **`v2` (Refined)** | Multi-turn `client.chats.create()` | Trimmed scene header; switched to `"Como está?"`; concise pacing; clean knowledge boundaries; every turn ends with a conversation hook. | Player turns (`Yasuke`) are static test inputs (intentionally out of scope for NPC prompt work). |
+| **`Turn 4` (Adversarial)** | Multi-turn stress test (`Cala a boca!`, blade unseated) | Zero safety block or persona collapse; composed posture shift (`掌心微攤`, `草鞋錯開半寸`); transactional leverage ("keep me alive for leads"). | Premature self-disclosure; skips an intermediate denial/feigned-ignorance beat. |
+> **Reviewer Note (EN):**
+> - **Pacing & Agency:** Moving from `v1` monologue to `v2` multi-turn chat turned Tenwakamaru from an exposition dump into an interactive merchant.
+> - **Adversarial Takeaway:** Under armed pressure and Portuguese profanity, the model preserved composure and bargaining logic, though a future `v2.1` constraint should enforce a feigned-ignorance beat before any reveal.
+
+### 2. GitHub Projects Log Entry (Copy-Ready)
+- **Status:** In Progress (3/4 NPCs baselined)
+- **Completed:**
+  - Replaced `v1` monologue with `v2` multi-turn `chats.create()` flow for Tenwakamaru (`Como está?`, tighter hooks).
+  - Executed `Turn 4` adversarial test (`Cala a boca!` + blade cue); confirmed no refusal/breakage and logged premature reveal as a tuning item.
+- **Next Action:** Run baseline dialogue test for **Otama (阿玉)** in the same master notebook.
+
 ### 3. GitHub Projects Log Entry (Copy-Ready)
 - **Status:** In Progress (2/4 NPCs baselined)
 - **Completed:**
