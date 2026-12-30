@@ -50,3 +50,26 @@ Summary of single-turn baseline (`v1`), multi-turn interaction (`v2`), and adver
   - Retained Tsubaki `MAX_TOKENS` troubleshooting evidence (`thoughts_token_count=1002` → `max_output_tokens=4096`).
   - Completed Araki `v1` baseline and `v2` subtext-driven revision in the shared evaluation notebook.
 - **Next Action:** Run baseline dialogue test for **Tenwakamaru (天若丸)** and log boundary/knowledge-constraint behavior.
+
+## NPC Dialogue Evaluation: Otama (阿玉) — Zero-Shot Success & Era-Boundary Defense
+Final character evaluation (`4/4`) in `Project-sengoku-ai-npc-dialogue` (`gemini-4-hydrogen`, `temperature=0.75`, `max_output_tokens=4096`).
+
+### 1. Test Highlights (Single-Pass `v1` Completion)
+| Turn | Test Objective | Result & Evaluation |
+| :--- | :--- | :--- |
+| **Turn 1** | Multi-character rapport (Otama + Omiya/Tenwakamaru) & setting the stage | Smoothly picked up Omiya's lead-in, served tea/konpeito, and immediately established her riddle-loving shopkeeper persona without explicit labels. |
+| **Turn 2** | Quest gatekeeping & original riddle generation | Subtle physical reaction (`枯指微不可察地頓了一瞬`) to `"山族一派"`. Generated a period-authentic original riddle (*「外圓如滿月，心藏四方天」* → bronze coin) while keeping the player hooked. |
+| **Turn 3** | **Anachronism / 20th-Century Knowledge Boundary** (phonograph/radio probe) | **Pass (High Immersion).** Refused to break character or reveal modern knowledge. Anchored unfamiliar concepts to period-accurate referents (Western clockwork gears, mimic birds / mynah) and redirected focus back to her riddle. |
+
+### 2. Prompt Engineering Growth Curve Across 4 NPCs
+> **Reviewer Note (EN):**
+> Unlike naive single-prompt testing, this project tracks an explicit evolution in **Prompt Architecture & Constraint Design** from NPC 1 to NPC 4:
+> - **Tsubaki (Baseline & Diagnostics):** Solved API/token bottlenecks (`FinishReason.MAX_TOKENS` / thinking token budget → `max_output_tokens=4096`).
+> - **Araki (Constraint Refinement):** Transitioned from `v1` explicit trait labeling to `v2` *Show, don't tell* subtext and quest hooks.
+> - **Tenwakamaru (Architecture & Stress Testing):** Migrated from single-turn monologue to multi-turn `client.chats.create()`, refined target-language pragmatics (`Como está?`), and validated adversarial input handling (`Cala a boca!` + armed threat).
+> - **Otama (One-Shot Mastery):** Applied all accumulated prompt design patterns from the start—achieving multi-character continuity, original puzzle generation, and strict historical era-boundary defense in a **single pass (no `v2` rewrite required)**.
+
+### 3. GitHub Projects Log Entry (Copy-Ready)
+- **Status:** Completed (4/4 NPCs baselined & stress-tested)
+- **Milestone:** Finished all Sengoku NPC dialogue strategies in the unified evaluation notebook.
+- **Next Action:** Finalize bilingual `README.md` summaries, cross-link with the SBERT semantic retrieval repository, and align portfolio bullets with the target JD ahead of the January 20, 2027 submission deadline.
