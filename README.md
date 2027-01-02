@@ -72,4 +72,3 @@ Final character evaluation (`4/4`) in `Project-sengoku-ai-npc-dialogue` (`gemini
 ### 3. GitHub Projects Log Entry (Copy-Ready)
 - **Status:** Completed (4/4 NPCs baselined & stress-tested)
 - **Milestone:** Finished all Sengoku NPC dialogue strategies in the unified evaluation notebook.
-- **Next Action:** Finalize bilingual `README.md` summaries, cross-link with the SBERT semantic retrieval repository, and align portfolio bullets with the target JD ahead of the January 20, 2027 submission deadline.
